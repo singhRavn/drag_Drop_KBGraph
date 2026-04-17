@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Drag-and-Drop Knowledge Graph",
+  "version": "1.0",
+  "description": "Drag and drop text/links into a sidebar to automatically build an intelligent graph.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Knowledge Graph"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [".env"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Graph</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="drop-zone" id="drop-zone">
+    Drop text, links, or images here<br/>to build your graph
+  </div>
+  
+  <div class="controls layout-row">
+    <button id="contrast-btn">Contrast Mode</button>
+    <button id="temporal-btn">Time Travel</button>
+  </div>
+  
+  <div class="temporal-slider hidden" id="temporal-panel">
+    <label for="time-slider" id="time-label">Showing All Time</label>
+    <input type="range" id="time-slider" min="0" max="100" value="100" />
+  </div>
+
+  <div id="graph-container"></div>
+  
+  <div class="contrast-panel hidden" id="contrast-panel">
+    <h3>Contrast Mode</h3>
+    <p>Select two nodes to contrast them.</p>
+    <div id="contrast-result"></div>
+    <button id="close-contrast">Close</button>
+  </div>
+
+  <script src="vendor/dexie.js"></script>
+  <script src="vendor/force-graph.js"></script>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

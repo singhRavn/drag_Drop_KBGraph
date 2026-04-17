@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #171717;
+  --glass-bg: rgba(25, 25, 25, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --accent-color: #6366f1;
+  --accent-hover: #818cf8;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.drop-zone {
+  margin: 16px;
+  padding: 24px;
+  text-align: center;
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.drop-zone.dragover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--accent-color);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+.controls {
+  padding: 0 16px 16px 16px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+.temporal-slider {
+  padding: 0 16px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+  background: var(--bg-primary);
+}
+
+.temporal-slider.hidden {
+  display: none;
+}
+
+#time-slider {
+  width: 100%;
+  accent-color: var(--accent-color);
+}
+
+#time-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+button {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+#graph-container {
+  flex-grow: 1;
+  width: 100%;
+  position: relative;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.contrast-panel {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+  transform: translateY(0);
+  opacity: 1;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.contrast-panel.hidden {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contrast-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.contrast-panel p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+#contrast-result {
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e5e7eb;
+  min-height: 40px;
+  padding: 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+}
+
+#close-contrast {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Force Graph Tooltip Styling Overlay */
+.scene-tooltip {
+  background: rgba(20, 20, 20, 0.9) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  color: #fff !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-family) !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+}
+
+.scene-tooltip small {
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4px;
+}
